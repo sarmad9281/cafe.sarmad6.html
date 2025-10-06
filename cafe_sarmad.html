@@ -1,0 +1,864 @@
+<!DOCTYPE html>
+<html lang="fa">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>کافه سرمد</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;700&display=swap');
+
+        body {
+            margin: 0;
+            background: url('images/m-24162624127660ee78fc333c8 (2).jpg') center/cover no-repeat fixed, linear-gradient(135deg, #0a0f25, #1a2a6c);
+            font-family: 'Vazirmatn', sans-serif;
+            color: #b0d4ff;
+            direction: rtl;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            backdrop-filter: brightness(0.8) contrast(1.1);
+        }
+
+        .clock-container {
+            width: 100%;
+            text-align: center;
+            margin: 10px 0;
+            background: #0b1a4d;
+            border-radius: 10px;
+            padding: 10px;
+            box-shadow: 0 4px 15px rgba(10, 15, 37, 0.9);
+            z-index: 10;
+        }
+
+        #digital-clock {
+            font-size: 1.8rem;
+            color: #94bfff;
+            font-weight: 700;
+            text-shadow: 1px 1px 3px #000a22;
+        }
+
+        .date {
+            font-size: 1.2rem;
+            color: #7ec8ff;
+            font-weight: 700;
+            text-shadow: 1px 1px 3px #000a22;
+            margin-top: 5px;
+        }
+
+        header {
+            width: 100%;
+            background: #0b1a4d;
+            padding: 20px 0;
+            box-shadow: 0 4px 15px rgba(10, 15, 37, 0.9);
+            text-align: center;
+            color: #7ec8ff;
+            font-size: 2.2rem;
+            letter-spacing: 3px;
+            text-shadow: 2px 2px 8px #003d99;
+            font-weight: 700;
+        }
+
+        .container {
+            display: flex;
+            width: 95%;
+            max-width: 1200px;
+            margin: 20px 0;
+            gap: 20px;
+        }
+
+        main {
+            flex: 1;
+            max-width: 100%;
+        }
+
+        .menu-toggle {
+            position: fixed;
+            right: 20px;
+            top: 100px;
+            background: #3c61d4;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            padding: 10px 20px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: background 0.3s ease, box-shadow 0.3s ease;
+            box-shadow: 0 5px 12px #2a55ffbb;
+            font-weight: 600;
+            z-index: 20;
+        }
+
+        .menu-toggle:hover {
+            background: #628cff;
+            box-shadow: 0 7px 18px #6299ffdd;
+        }
+
+        .sidebar {
+            width: 250px;
+            background: #12182fdd;
+            border-radius: 15px;
+            padding: 15px;
+            box-shadow: 0 6px 15px #1b2a80cc;
+            position: fixed;
+            right: -300px;
+            top: 150px;
+            max-height: 70vh;
+            overflow-y: auto;
+            border: 1.5px solid #3751a8;
+            z-index: 15;
+            transition: right 0.3s ease;
+        }
+
+        .sidebar.open {
+            right: 20px;
+        }
+
+        .sidebar h2 {
+            font-size: 1.6rem;
+            color: #94bfff;
+            text-align: center;
+            margin-bottom: 15px;
+            text-shadow: 1px 1px 3px #000a22;
+        }
+
+        .category {
+            margin-bottom: 10px;
+        }
+
+        .category details {
+            background: #0b1a4d;
+            border-radius: 10px;
+            margin-bottom: 8px;
+            transition: all 0.3s ease;
+        }
+
+        .category summary {
+            font-size: 1.3rem;
+            color: #7ec8ff;
+            padding: 10px;
+            cursor: pointer;
+            border-bottom: 1px solid #3751a8;
+            transition: background 0.3s ease;
+        }
+
+        .category summary:hover {
+            background: #1b2a80;
+        }
+
+        .menu-item {
+            padding: 10px;
+            background: #0b1a4d;
+            border-radius: 10px;
+            margin: 5px 10px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .menu-item:hover {
+            transform: translateX(-5px);
+            box-shadow: 0 5px 15px #2a55ffcc;
+        }
+
+        .menu-item h4 {
+            font-size: 1.1rem;
+            color: #94bfff;
+            margin: 0 0 5px;
+        }
+
+        .menu-item p {
+            font-size: 0.9rem;
+            color: #aac9ffcc;
+            margin: 0 0 8px;
+        }
+
+        .menu-item .price {
+            font-size: 1rem;
+            color: #7ec8ff;
+            font-weight: 600;
+        }
+
+        .menu-item .buy-btn {
+            background: #3c61d4;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            padding: 8px 16px;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: background 0.3s ease;
+            box-shadow: 0 3px 10px #2a55ffbb;
+            font-weight: 600;
+            width: 100%;
+        }
+
+        .menu-item .buy-btn:hover {
+            background: #628cff;
+        }
+
+        .cart-icon {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            background: #3c61d4;
+            border-radius: 50%;
+            padding: 12px;
+            cursor: pointer;
+            z-index: 30;
+            transition: background 0.3s ease, box-shadow 0.3s ease;
+            box-shadow: 0 5px 12px #2a55ffbb;
+        }
+
+        .cart-icon:hover {
+            background: #628cff;
+            box-shadow: 0 7px 18px #6299ffdd;
+        }
+
+        .cart-icon svg {
+            width: 24px;
+            height: 24px;
+            fill: white;
+        }
+
+        .cart-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(10, 15, 37, 0.8);
+            z-index: 25;
+            align-items: center;
+            justify-content: center;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .cart-modal.open {
+            display: flex;
+        }
+
+        .cart-content {
+            background: #12182fdd;
+            border-radius: 15px;
+            padding: 20px;
+            width: 90%;
+            max-width: 350px;
+            box-shadow: 0 6px 15px #1b2a80cc;
+            border: 1.5px solid #3751a8;
+            position: relative;
+        }
+
+        .cart-content h2 {
+            font-size: 1.8rem;
+            color: #94bfff;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: #d43c3c;
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 24px;
+            height: 24px;
+            cursor: pointer;
+            font-size: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.3s ease;
+        }
+
+        .close-btn:hover {
+            background: #ff6262;
+        }
+
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 8px 0;
+            border-bottom: 1px solid #3751a8;
+            font-size: 0.95rem;
+        }
+
+        .cart-item:last-child {
+            border-bottom: none;
+        }
+
+        .cart-item span {
+            font-size: 0.95rem;
+            color: #aac9ff;
+        }
+
+        .cart-total {
+            font-size: 1.1rem;
+            color: #7ec8ff;
+            font-weight: 600;
+            text-align: left;
+            margin-top: 15px;
+        }
+
+        .pay-btn {
+            background: #34c759;
+            color: white;
+            border: none;
+            border-radius: 12px;
+            padding: 10px 24px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: background 0.3s ease, box-shadow 0.3s ease;
+            box-shadow: 0 5px 12px #2a55ffbb;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            margin-top: 15px;
+            width: 100%;
+        }
+
+        .pay-btn:hover {
+            background: #40d964;
+            box-shadow: 0 7px 18px #34c759dd;
+        }
+
+        .remove-btn {
+            background: #d43c3c;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            padding: 6px 12px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: background 0.3s ease;
+        }
+
+        .remove-btn:hover {
+            background: #ff6262;
+        }
+
+        footer {
+            margin-top: auto;
+            background: #0b1a4d;
+            color: #7ec8ff;
+            padding: 15px 0;
+            width: 100%;
+            text-align: center;
+            font-size: 1rem;
+            letter-spacing: 1.2px;
+            box-shadow: 0 -3px 15px rgba(10, 15, 37, 0.9);
+            font-weight: 500;
+            font-family: 'Vazirmatn', sans-serif;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* Responsive for mobile */
+        @media (max-width: 900px) {
+            .container {
+                flex-direction: column;
+            }
+
+            main {
+                max-width: 100%;
+            }
+
+            .menu-toggle {
+                position: static;
+                width: 100%;
+                margin: 10px 0;
+                border-radius: 10px;
+            }
+
+            .sidebar {
+                position: static;
+                width: 100%;
+                max-height: none;
+                overflow-y: auto;
+                right: 0;
+                display: none;
+                flex-direction: column;
+                padding: 10px;
+                background: #12182fdd;
+                border: 1px solid #3751a8;
+                box-shadow: 0 4px 10px #1b2a80cc;
+                border-radius: 10px;
+            }
+
+            .sidebar.open {
+                display: flex;
+            }
+
+            .category {
+                width: 100%;
+            }
+
+            .category summary {
+                font-size: 1.2rem;
+            }
+
+            .menu-item {
+                padding: 8px;
+            }
+
+            .menu-item h4 {
+                font-size: 1rem;
+            }
+
+            .menu-item p {
+                font-size: 0.85rem;
+            }
+
+            .menu-item .price {
+                font-size: 0.9rem;
+            }
+
+            .menu-item .buy-btn {
+                padding: 6px 12px;
+                font-size: 0.85rem;
+            }
+
+            .cart-icon {
+                top: 10px;
+                left: 10px;
+                padding: 10px;
+            }
+
+            .cart-content {
+                width: 95%;
+                max-width: 300px;
+            }
+        }
+
+        @media (max-width: 600px) {
+            header {
+                font-size: 1.8rem;
+                padding: 15px 0;
+            }
+
+            .clock-container {
+                margin: 5px 0;
+                padding: 8px;
+            }
+
+            #digital-clock {
+                font-size: 1.5rem;
+            }
+
+            .date {
+                font-size: 1rem;
+            }
+
+            .cart-content h2 {
+                font-size: 1.5rem;
+            }
+
+            .cart-item {
+                font-size: 0.9rem;
+            }
+
+            .cart-total {
+                font-size: 1rem;
+            }
+
+            .pay-btn {
+                padding: 8px 20px;
+                font-size: 0.9rem;
+            }
+
+            .remove-btn {
+                padding: 5px 10px;
+                font-size: 0.85rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>کافه سرمد</header>
+    <div class="clock-container">
+        <div id="digital-clock"></div>
+        <div class="date" id="persian-date"></div>
+    </div>
+    <button class="menu-toggle" onclick="toggleMenu()">منو</button>
+    <div class="cart-icon" onclick="toggleCart()">
+        <svg viewBox="0 0 24 24">
+            <path d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zM17 18c-1.1 0-1.99.9-1.99 2s.89 2 1.99 2 2-.9 2-2-.9-2-2-2zM2 2v2h1l3.6 7.59-1.35 2.44C5.1 14.58 5 15.28 5 16c0 1.1.9 2 2 2h12v-2H7.42c-.14 0-.25-.11-.25-.25l.03-.12.9-1.63h7.45c.75 0 1.41-.41 1.75-1.03l3.58-6.49c.08-.14.12-.31.12-.48 0-.55-.45-1-1-1H5.21l-.94-2H2zm16-2v2h2v2h-2v2h-2v-2H4v-2h2V2h2v2h8V2h2z"/>
+        </svg>
+    </div>
+    <div class="cart-modal" id="cart-modal">
+        <div class="cart-content">
+            <button class="close-btn" onclick="toggleCart()">×</button>
+            <h2>سبد خرید</h2>
+            <div id="cart-items"></div>
+            <div class="cart-total" id="cart-total">جمع کل: ۰ تومان</div>
+            <button class="pay-btn" id="pay-btn" onclick="processPayment()" disabled>پرداخت نهایی</button>
+        </div>
+    </div>
+    <div class="container">
+        <main></main>
+        <aside class="sidebar">
+            <h2>منوی کافه</h2>
+            <div class="category">
+                <details>
+                    <summary>نوشیدنی سرد</summary>
+                    <div class="menu-item">
+                        <h4>آیس کافی</h4>
+                        <p>قهوه سرد با یخ و طعم ملایم</p>
+                        <div class="price">۶۵,۰۰۰ تومان</div>
+                        <button class="buy-btn" onclick="addToCart('آیس کافی', 65000)">افزودن به سبد</button>
+                    </div>
+                    <div class="menu-item">
+                        <h4>موخیتو</h4>
+                        <p>نوشیدنی خنک با نعنا و لیمو</p>
+                        <div class="price">۵۵,۰۰۰ تومان</div>
+                        <button class="buy-btn" onclick="addToCart('موخیتو', 55000)">افزودن به سبد</button>
+                    </div>
+                    <div class="menu-item">
+                        <h4>اسموتی توت‌فرنگی</h4>
+                        <p>اسموتی خنک با طعم توت‌فرنگی تازه</p>
+                        <div class="price">۷۰,۰۰۰ تومان</div>
+                        <button class="buy-btn" onclick="addToCart('اسموتی توت‌فرنگی', 70000)">افزودن به سبد</button>
+                    </div>
+                    <div class="menu-item">
+                        <h4>لیموناد</h4>
+                        <p>لیموناد تازه با طعم ترش و شیرین</p>
+                        <div class="price">۴۵,۰۰۰ تومان</div>
+                        <button class="buy-btn" onclick="addToCart('لیموناد', 45000)">افزودن به سبد</button>
+                    </div>
+                    <div class="menu-item">
+                        <h4>آیس تی</h4>
+                        <p>چای سرد با طعم لیمو و عسل</p>
+                        <div class="price">۵۰,۰۰۰ تومان</div>
+                        <button class="buy-btn" onclick="addToCart('آیس تی', 50000)">افزودن به سبد</button>
+                    </div>
+                </details>
+            </div>
+            <div class="category">
+                <details>
+                    <summary>کرم</summary>
+                    <div class="menu-item">
+                        <h4>کرم کارامل</h4>
+                        <p>دسر کرمی با طعم کارامل غلیظ</p>
+                        <div class="price">۶۰,۰۰۰ تومان</div>
+                        <button class="buy-btn" onclick="addToCart('کرم کارامل', 60000)">افزودن به سبد</button>
+                    </div>
+                    <div class="menu-item">
+                        <h4>پاناکوتا وانیلی</h4>
+                        <p>پاناکوتا نرم با سس توت‌فرنگی</p>
+                        <div class="price">۶۵,۰۰۰ تومان</div>
+                        <button class="buy-btn" onclick="addToCart('پاناکوتا وانیلی', 65000)">افزودن به سبد</button>
+                    </div>
+                    <div class="menu-item">
+                        <h4>تیرامیسو</h4>
+                        <p>دسر ایتالیایی با قهوه و ماسکارپونه</p>
+                        <div class="price">۷۵,۰۰۰ تومان</div>
+                        <button class="buy-btn" onclick="addToCart('تیرامیسو', 75000)">افزودن به سبد</button>
+                    </div>
+                    <div class="menu-item">
+                        <h4>موس شکلات</h4>
+                        <p>موس سبک با طعم شکلات تلخ</p>
+                        <div class="price">۷۰,۰۰۰ تومان</div>
+                        <button class="buy-btn" onclick="addToCart('موس شکلات', 70000)">افزودن به سبد</button>
+                    </div>
+                    <div class="menu-item">
+                        <h4>کرم بروله</h4>
+                        <p>دسر کلاسیک با رویه کاراملی ترد</p>
+                        <div class="price">۶۸,۰۰۰ تومان</div>
+                        <button class="buy-btn" onclick="addToCart('کرم بروله', 68000)">افزودن به سبد</button>
+                    </div>
+                </details>
+            </div>
+            <div class="category">
+                <details>
+                    <summary>شیک</summary>
+                    <div class="menu-item">
+                        <h4>شیک شکلاتی</h4>
+                        <p>میلک‌شیک غلیظ با طعم شکلات</p>
+                        <div class="price">۶۵,۰۰۰ تومان</div>
+                        <button class="buy-btn" onclick="addToCart('شیک شکلاتی', 65000)">افزودن به سبد</button>
+                    </div>
+                    <div class="menu-item">
+                        <h4>شیک وانیلی</h4>
+                        <p>میلک‌شیک خامه‌ای با طعم وانیل</p>
+                        <div class="price">۶۰,۰۰۰ تومان</div>
+                        <button class="buy-btn" onclick="addToCart('شیک وانیلی', 60000)">افزودن به سبد</button>
+                    </div>
+                    <div class="menu-item">
+                        <h4>شیک موز</h4>
+                        <p>میلک‌شیک خنک با موز تازه</p>
+                        <div class="price">۶۸,۰۰۰ تومان</div>
+                        <button class="buy-btn" onclick="addToCart('شیک موز', 68000)">افزودن به سبد</button>
+                    </div>
+                    <div class="menu-item">
+                        <h4>شیک توت‌فرنگی</h4>
+                        <p>میلک‌شیک خوش‌رنگ با طعم توت‌فرنگی</p>
+                        <div class="price">۷۰,۰۰۰ تومان</div>
+                        <button class="buy-btn" onclick="addToCart('شیک توت‌فرنگی', 70000)">افزودن به سبد</button>
+                    </div>
+                    <div class="menu-item">
+                        <h4>شیک نوتلا</h4>
+                        <p>میلک‌شیک غنی با طعم نوتلا</p>
+                        <div class="price">۷۵,۰۰۰ تومان</div>
+                        <button class="buy-btn" onclick="addToCart('شیک نوتلا', 75000)">افزودن به سبد</button>
+                    </div>
+                </details>
+            </div>
+            <div class="category">
+                <details>
+                    <summary>قهوه‌ها</summary>
+                    <div class="menu-item">
+                        <h4>کاپوچینو</h4>
+                        <p>قهوه گرم با فوم شیر غلیظ</p>
+                        <div class="price">۷۵,۰۰۰ تومان</div>
+                        <button class="buy-btn" onclick="addToCart('کاپوچینو', 75000)">افزودن به سبد</button>
+                    </div>
+                    <div class="menu-item">
+                        <h4>آمریکانو</h4>
+                        <p>قهوه سبک با طعم قوی اسپرسو</p>
+                        <div class="price">۶۵,۰۰۰ تومان</div>
+                        <button class="buy-btn" onclick="addToCart('آمریکانو', 65000)">افزودن به سبد</button>
+                    </div>
+                    <div class="menu-item">
+                        <h4>موکا</h4>
+                        <p>قهوه با طعم شکلات و شیر</p>
+                        <div class="price">۸۰,۰۰۰ تومان</div>
+                        <button class="buy-btn" onclick="addToCart('موکا', 80000)">افزودن به سبد</button>
+                    </div>
+                    <div class="menu-item">
+                        <h4>لاته کارامل</h4>
+                        <p>لاته گرم با سس کارامل</p>
+                        <div class="price">۸۵,۰۰۰ تومان</div>
+                        <button class="buy-btn" onclick="addToCart('لاته کارامل', 85000)">افزودن به سبد</button>
+                    </div>
+                    <div class="menu-item">
+                        <h4>قهوه ترک</h4>
+                        <p>قهوه سنتی با طعم غلیظ</p>
+                        <div class="price">۵۵,۰۰۰ تومان</div>
+                        <button class="buy-btn" onclick="addToCart('قهوه ترک', 55000)">افزودن به سبد</button>
+                    </div>
+                </details>
+            </div>
+            <div class="category">
+                <details>
+                    <summary>صبحانه</summary>
+                    <div class="menu-item">
+                        <h4>املت گوجه</h4>
+                        <p>املت تازه با گوجه و سبزیجات</p>
+                        <div class="price">۵۰,۰۰۰ تومان</div>
+                        <button class="buy-btn" onclick="addToCart('املت گوجه', 50000)">افزودن به سبد</button>
+                    </div>
+                    <div class="menu-item">
+                        <h4>پنکیک نوتلا</h4>
+                        <p>پنکیک نرم با نوتلا و موز</p>
+                        <div class="price">۶۵,۰۰۰ تومان</div>
+                        <button class="buy-btn" onclick="addToCart('پنکیک نوتلا', 65000)">افزودن به سبد</button>
+                    </div>
+                    <div class="menu-item">
+                        <h4>تست آووکادو</h4>
+                        <p>تست با آووکادو تازه و تخم‌مرغ</p>
+                        <div class="price">۷۰,۰۰۰ تومان</div>
+                        <button class="buy-btn" onclick="addToCart('تست آووکادو', 70000)">افزودن به سبد</button>
+                    </div>
+                    <div class="menu-item">
+                        <h4>کروسان شکلاتی</h4>
+                        <p>کروسان تازه با فیلینگ شکلات</p>
+                        <div class="price">۶۰,۰۰۰ تومان</div>
+                        <button class="buy-btn" onclick="addToCart('کروسان شکلاتی', 60000)">افزودن به سبد</button>
+                    </div>
+                    <div class="menu-item">
+                        <h4>صبحانه کامل</h4>
+                        <p>املت، نان تازه، پنیر و مربا</p>
+                        <div class="price">۸۵,۰۰۰ تومان</div>
+                        <button class="buy-btn" onclick="addToCart('صبحانه کامل', 85000)">افزودن به سبد</button>
+                    </div>
+                </details>
+            </div>
+        </aside>
+    </div>
+
+    <footer>© ۱۴۰۴ کافه سرمد. همه حقوق محفوظ است.</footer>
+
+    <script>
+        // Toggle menu visibility
+        function toggleMenu() {
+            const sidebar = document.querySelector('.sidebar');
+            sidebar.classList.toggle('open');
+        }
+
+        // Toggle cart modal
+        function toggleCart() {
+            const cartModal = document.getElementById('cart-modal');
+            cartModal.classList.toggle('open');
+        }
+
+        // Close cart modal when clicking outside
+        document.addEventListener('click', (event) => {
+            const cartModal = document.getElementById('cart-modal');
+            const cartContent = document.querySelector('.cart-content');
+            const cartIcon = document.querySelector('.cart-icon');
+            if (cartModal.classList.contains('open') && !cartContent.contains(event.target) && !cartIcon.contains(event.target)) {
+                cartModal.classList.remove('open');
+            }
+        });
+
+        // Persian date conversion
+        function toPersianDate(date) {
+            const persianMonths = [
+                'فروردین', 'اردیبهشت', 'خرداد', 'تیر', 'مرداد', 'شهریور',
+                'مهر', 'آبان', 'آذر', 'دی', 'بهمن', 'اسفند'
+            ];
+            const persianWeekdays = [
+                'یک‌شنبه', 'دوشنبه', 'سه‌شنبه', 'چهارشنبه', 'پنج‌شنبه', 'جمعه', 'شنبه'
+            ];
+
+            // Gregorian to Jalali conversion
+            const gregorianYear = date.getFullYear();
+            const gregorianMonth = date.getMonth();
+            const gregorianDay = date.getDate();
+            const gregorianWeekday = date.getDay();
+
+            // Algorithm to convert Gregorian to Jalali
+            let jalaliYear = gregorianYear - 621;
+            let jalaliMonth = 0;
+            let jalaliDay = 0;
+
+            const daysInMonthGregorian = [31, date.getFullYear() % 4 === 0 ? 29 : 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
+            const daysInMonthJalali = [31, 31, 31, 31, 31, 31, 30, 30, 30, 30, 30, 29];
+
+            // Calculate days since start of Gregorian year
+            let days = gregorianDay;
+            for (let i = 0; i < gregorianMonth; i++) {
+                days += daysInMonthGregorian[i];
+            }
+
+            // Adjust for Persian calendar (starts at March 21)
+            const march21Gregorian = Math.floor(79 + (gregorianYear % 4 === 0 ? 1 : 0));
+            let jalaliDays = days - march21Gregorian;
+
+            if (jalaliDays <= 0) {
+                jalaliYear -= 1;
+                jalaliDays += gregorianYear % 4 === 0 ? 366 : 365;
+            }
+
+            // Calculate Jalali month and day
+            for (let i = 0; i < 12; i++) {
+                if (jalaliDays <= daysInMonthJalali[i]) {
+                    jalaliMonth = i;
+                    jalaliDay = jalaliDays;
+                    break;
+                }
+                jalaliDays -= daysInMonthJalali[i];
+            }
+
+            // Adjust for leap years in Jalali calendar
+            if (jalaliMonth === 11 && jalaliDays > 29) {
+                const isJalaliLeap = (jalaliYear % 33 === 1 || jalaliYear % 33 === 5 || jalaliYear % 33 === 9 ||
+                                      jalaliYear % 33 === 13 || jalaliYear % 33 === 17 || jalaliYear % 33 === 22 ||
+                                      jalaliYear % 33 === 26 || jalaliYear % 33 === 30);
+                if (!isJalaliLeap) {
+                    jalaliDay = 1;
+                    jalaliMonth = 0;
+                    jalaliYear += 1;
+                }
+            }
+
+            return `${persianWeekdays[gregorianWeekday]} ${jalaliDay} ${persianMonths[jalaliMonth]} ${jalaliYear}`;
+        }
+
+        // Update digital clock and date
+        function updateClockAndDate() {
+            const now = new Date().toLocaleString('en-US', { timeZone: 'Asia/Tehran' });
+            const date = new Date(now);
+            
+            // Format time as 24-hour
+            const hours = date.getHours().toString().padStart(2, '0');
+            const minutes = date.getMinutes().toString().padStart(2, '0');
+            const seconds = date.getSeconds().toString().padStart(2, '0');
+            document.getElementById('digital-clock').textContent = `${hours}:${minutes}:${seconds}`;
+            
+            // Update Persian date
+            document.getElementById('persian-date').textContent = toPersianDate(date);
+        }
+
+        // Update every second
+        setInterval(updateClockAndDate, 1000);
+        updateClockAndDate();
+
+        // Cart functionality
+        let cart = [];
+
+        function addToCart(productName, price) {
+            const existingItem = cart.find(item => item.name === productName);
+            if (existingItem) {
+                existingItem.quantity += 1;
+            } else {
+                cart.push({ name: productName, price: price, quantity: 1 });
+            }
+            updateCart();
+            alert(productName + " به سبد خرید اضافه شد!");
+        }
+
+        function removeFromCart(productName) {
+            cart = cart.filter(item => item.name !== productName);
+            updateCart();
+        }
+
+        function updateCart() {
+            const cartItems = document.getElementById('cart-items');
+            const cartTotal = document.getElementById('cart-total');
+            const payBtn = document.getElementById('pay-btn');
+            cartItems.innerHTML = '';
+
+            let total = 0;
+            cart.forEach(item => {
+                total += item.price * item.quantity;
+                const itemElement = document.createElement('div');
+                itemElement.className = 'cart-item';
+                itemElement.innerHTML = `
+                    <span>${item.name} (x${item.quantity}) - ${item.price * item.quantity} تومان</span>
+                    <button class="remove-btn" onclick="removeFromCart('${item.name}')">حذف</button>
+                `;
+                cartItems.appendChild(itemElement);
+            });
+
+            cartTotal.textContent = `جمع کل: ${total.toLocaleString()} تومان`;
+            payBtn.disabled = total === 0; // Disable button if cart is empty
+            payBtn.dataset.total = total; // Store total for payment
+        }
+
+        async function processPayment() {
+            const total = parseInt(document.getElementById('pay-btn').dataset.total);
+            if (!total) {
+                alert('سبد خرید خالی است!');
+                return;
+            }
+
+            try {
+                const response = await fetch('http://localhost:3000/payment-request', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        amount: total,
+                        description: 'سفارش کافه سرمد',
+                        callbackUrl: window.location.origin + '/payment-callback.html'
+                    })
+                });
+                const data = await response.json();
+                if (data.url) {
+                    localStorage.setItem('paymentAmount', total); // Store amount for verification
+                    window.location.href = data.url; // Redirect to Zarinpal
+                } else {
+                    alert('خطا در ایجاد پرداخت: ' + (data.error || 'مشکل ناشناخته'));
+                }
+            } catch (error) {
+                alert('خطا در اتصال به سرور: ' + error.message);
+            }
+        }
+    </script>
+</body>
+</html>
